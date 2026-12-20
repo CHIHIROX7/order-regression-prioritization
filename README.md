@@ -14,3 +14,7 @@ run.py 重新生成 cases.csv、runs.csv，耗时约半分钟。请在副本运�
 - replay.csv 的 active 来自单故障标签，diff 来自原程序与规则预期的比较。不得用 active 表示原程序能独立诊断根因。原程序与排序模型分离，模型仅覆盖指定计价子域。
 - 算法背景 https://digitalcommons.unl.edu/csearticles/9/ 和 https://csrc.nist.gov/pubs/sp/800/142/final
 
+
+## 补充复核与更强对照
+在本目录用 CPython 3.12 执行 python check.py（无需第三方包或课程源码）。读取 cases.csv、runs.csv、replay.csv 和 history.csv，核对主实验前 8 条的版本数并生成 additional.csv。使用默认解释器，不要加 -O。若有课程原版 order_processor.py，可在副本执行 python check.py --trace 重新采集并覆盖 history.csv、replay.csv 和 additional.csv。history.csv 仅含用例编号与执行行号。课程文件 SHA-256 为 339056FB06C1DE02CCE70C59776923724B9CA25CC320E4C34AA3AD6BBD4B6668。
+补充实验以课程原程序的历史行替换计价模型行。L+ 在剩余最大新增行数为零时清空行并集并重新选择，已选订单不回池。每种方法 50 轮，每轮 8 条。both 允许同一条订单同时检出 D1 与 D2；separate 要求分别存在只触发 D1 和只触发 D2 的不同订单。failures 是原程序偏离预期的订单数。输出的 rate 是比例，乘以 50 得轮数。参考结果为 L、L+、LP、LB、LBP 的 total 均值依次 5.92、5.12、6.40、8.34、8.58，separate 轮数为 25、0、42、23、17。
